@@ -1,0 +1,292 @@
+{
+  "n_fights": 6904,
+  "n_decisive": 6896,
+  "date_min": "2010-03-21",
+  "date_max": "2026-03-28",
+  "mean_overround": 1.0355193180603024,
+  "mean_shin_z": 0.035810553917462726,
+  "logistic_calibration": {
+    "p_raw": {
+      "prob_col": "p_raw",
+      "n_sides": 13792,
+      "n_fights": 6896,
+      "intercept": -0.08809366349917053,
+      "intercept_se": 0.0026603985269436034,
+      "slope": 1.0634632410765568,
+      "slope_se": 0.033845904522358666,
+      "slope_z_vs_1": 1.87506411697855,
+      "slope_p_vs_1": 0.06078390332437561,
+      "joint_wald_stat": 42747.420398818016,
+      "joint_wald_p": 0.0
+    },
+    "p_basic": {
+      "prob_col": "p_basic",
+      "n_sides": 13792,
+      "n_fights": 6896,
+      "intercept": 1.214306433183765e-17,
+      "intercept_se": 3.903976565057514e-18,
+      "slope": 1.1142014602941483,
+      "slope_se": 0.035330320566450676,
+      "slope_z_vs_1": 3.2323924171407867,
+      "slope_p_vs_1": 0.0012275835000038827,
+      "joint_wald_stat": 10.448360738389256,
+      "joint_wald_p": 0.0012275835000038812
+    },
+    "p_shin": {
+      "prob_col": "p_shin",
+      "n_sides": 13792,
+      "n_fights": 6896,
+      "intercept": -1.214306433183765e-14,
+      "intercept_se": 3.901372414899086e-15,
+      "slope": 1.0676928097145695,
+      "slope_se": 0.03394308775827772,
+      "slope_z_vs_1": 1.9943032347745437,
+      "slope_p_vs_1": 0.046118925960732235,
+      "joint_wald_stat": 3.9772453922322093,
+      "joint_wald_p": 0.04611892596073225
+    }
+  },
+  "era_slopes": [
+    {
+      "label": "All fights (2010\u20132026)",
+      "slope": 1.1142014602941483,
+      "slope_se": 0.035330320566450676,
+      "slope_p_vs_1": 0.0012275835000038827,
+      "n_fights": 6896
+    },
+    {
+      "label": "2010\u20132015",
+      "slope": 1.026826299150986,
+      "slope_se": 0.05821633222654568,
+      "slope_p_vs_1": 0.6449394733012233,
+      "n_fights": 2171
+    },
+    {
+      "label": "2016\u20132020",
+      "slope": 1.1142551598494796,
+      "slope_se": 0.06430412142511333,
+      "slope_p_vs_1": 0.07560218364943254,
+      "n_fights": 2352
+    },
+    {
+      "label": "2021\u20132026",
+      "slope": 1.2062270689476373,
+      "slope_se": 0.061490411968333644,
+      "slope_p_vs_1": 0.000797074935271657,
+      "n_fights": 2373
+    }
+  ],
+  "returns_trend": {
+    "slope": 0.25780041222843,
+    "slope_se": 0.06847778461868893,
+    "t_stat": 3.764730615395393,
+    "p_value": 0.00016672873010178284,
+    "n_sides": 13792
+  },
+  "walk_forward": {
+    "train_end": "2018-01-01",
+    "cutoffs_considered": [
+      -150,
+      -200,
+      -250,
+      -300,
+      -400,
+      -500,
+      -600,
+      -800
+    ],
+    "chosen_rule": "odds <= -300",
+    "chosen_cutoff": -300.0,
+    "train_n_bets": 829,
+    "train_roi": 0.00983612652945163,
+    "train_roi_ci": [
+      -0.02347587808222358,
+      0.04213346991819471
+    ],
+    "test_n_bets": 975,
+    "test_roi": 0.01857385531344218,
+    "test_roi_ci": [
+      -0.011791493646624528,
+      0.046791459864391816
+    ],
+    "test_p_roi_gt0": 0.106,
+    "test_vig_null": -0.04003498105275449,
+    "test_total_profit": 18.109508930606125
+  },
+  "kalshi_fees": {
+    "fee_schedule": {
+      "source": "kalshi.com/docs/kalshi-fee-schedule.pdf (effective 2026-07-07)",
+      "taker": "0.07 * C * P * (1-P), rounded up; charged on execution only",
+      "maker": "0.0175 * C * P * (1-P); settlement, membership, ACH: free"
+    },
+    "walk_forward_oos": [
+      {
+        "scenario": "book_close",
+        "label": "Sportsbook, closing line (baseline)",
+        "n_bets": 975,
+        "mean_price": 0.8158705779120737,
+        "mean_fee_per_contract": 0.0,
+        "mean_fee_pct_of_stake": 0.0,
+        "roi": 0.01857385531344218,
+        "ci_lo": -0.011945962918894529,
+        "ci_hi": 0.04657404222755502,
+        "p_roi_gt0": 0.09775,
+        "total_profit_per_unit": 18.109508930606125
+      },
+      {
+        "scenario": "kalshi_mid_taker",
+        "label": "Kalshi taker at de-vigged mid",
+        "n_bets": 975,
+        "mean_price": 0.7831945411455172,
+        "mean_fee_per_contract": 0.011725068732821507,
+        "mean_fee_pct_of_stake": 0.014938708569220464,
+        "roi": 0.045191337389533966,
+        "ci_lo": 0.013769064483410356,
+        "ci_hi": 0.0738788636815064,
+        "p_roi_gt0": 0.0005,
+        "total_profit_per_unit": 44.06155395479561
+      },
+      {
+        "scenario": "kalshi_spread1_taker",
+        "label": "Kalshi taker, mid + 1c half-spread",
+        "n_bets": 975,
+        "mean_price": 0.793194541145517,
+        "mean_fee_per_contract": 0.011321596375217784,
+        "mean_fee_pct_of_stake": 0.01425899038178295,
+        "roi": 0.03269591459975885,
+        "ci_lo": 0.001632710489369478,
+        "ci_hi": 0.06103797335499268,
+        "p_roi_gt0": 0.01175,
+        "total_profit_per_unit": 31.878516734764883
+      },
+      {
+        "scenario": "kalshi_spread2_taker",
+        "label": "Kalshi taker, mid + 2c half-spread",
+        "n_bets": 975,
+        "mean_price": 0.8031945411455171,
+        "mean_fee_per_contract": 0.010904124017614059,
+        "mean_fee_pct_of_stake": 0.013578333489426565,
+        "roi": 0.02051442045083835,
+        "ci_lo": -0.010161637190464675,
+        "ci_hi": 0.04851971058621708,
+        "p_roi_gt0": 0.0755,
+        "total_profit_per_unit": 20.001559939567393
+      },
+      {
+        "scenario": "kalshi_mid_maker",
+        "label": "Kalshi maker at de-vigged mid",
+        "n_bets": 975,
+        "mean_price": 0.7831945411455172,
+        "mean_fee_per_contract": 0.0029312671832053766,
+        "mean_fee_pct_of_stake": 0.0037790580329155783,
+        "roi": 0.05698930668304621,
+        "ci_lo": 0.025282636085930583,
+        "ci_hi": 0.08595888298232993,
+        "p_roi_gt0": 0.0,
+        "total_profit_per_unit": 55.56457401597006
+      },
+      {
+        "scenario": "kalshi_raw_taker",
+        "label": "Kalshi taker at book price (worst case)",
+        "n_bets": 975,
+        "mean_price": 0.8158705779120737,
+        "mean_fee_per_contract": 0.01034194808548249,
+        "mean_fee_pct_of_stake": 0.0127133074563553,
+        "roi": 0.005676900097594325,
+        "ci_lo": -0.024437506204761487,
+        "ci_hi": 0.03318946976337633,
+        "p_roi_gt0": 0.352,
+        "total_profit_per_unit": 5.5349775951544675
+      }
+    ],
+    "breakeven": {
+      "n_bets": 975,
+      "win_rate": 0.8317948717948718,
+      "mean_mid": 0.7831945411455172,
+      "mean_raw": 0.8158705779120737,
+      "edge_vs_mid": 0.04860033064935454,
+      "edge_vs_raw": 0.015924293882798035,
+      "breakeven_total_friction_pct_of_mid": 0.06205397011356939,
+      "kalshi_taker_fee_at_mid": 0.011725068732821507,
+      "kalshi_taker_fee_at_mid_pct": 0.014970825403956682,
+      "residual_for_spread_cents": 3.6875261916533035
+    }
+  },
+  "field_evidence": {
+    "n_fights": 49,
+    "n_cards": 4,
+    "n_heavy_favorites": 18,
+    "mean_gap_ask_cents_all": 1.2696241634026784,
+    "mean_gap_mid_cents_all": 0.7288078368720661,
+    "mean_gap_ask_cents_heavy": 1.4731894831844023,
+    "mean_gap_mid_cents_heavy": 0.9454117054066242,
+    "mean_spread_cents": 1.0816326530612241,
+    "mean_booksum": 1.0471387797278935,
+    "by_horizon": {
+      "close": {
+        "n_fights": 25,
+        "n_cards": 2,
+        "n_heavy_favorites": 10,
+        "mean_gap_ask_cents_all": 0.859892821203057,
+        "mean_gap_mid_cents_all": 0.3598928212030566,
+        "mean_gap_ask_cents_heavy": 0.8840990667361727,
+        "mean_gap_mid_cents_heavy": 0.3840990667361721,
+        "mean_spread_cents": 1.0000000000000004,
+        "mean_booksum": 1.0482684493110483
+      },
+      "midweek": {
+        "n_fights": 24,
+        "n_cards": 2,
+        "n_heavy_favorites": 8,
+        "mean_gap_ask_cents_all": 1.6964276448606175,
+        "mean_gap_mid_cents_all": 1.1130943115272842,
+        "mean_gap_ask_cents_heavy": 2.20955250374469,
+        "mean_gap_mid_cents_heavy": 1.6470525037446893,
+        "mean_spread_cents": 1.1666666666666659,
+        "mean_booksum": 1.0459620405787737
+      }
+    }
+  },
+  "ml_benchmark": [
+    {
+      "model": "Market (de-vigged odds)",
+      "n_test": 1882,
+      "log_loss": 0.5878262521166304,
+      "brier": 0.2012818902986872,
+      "auc": 0.641548337159024,
+      "logloss_diff": NaN,
+      "diff_ci_lo": NaN,
+      "diff_ci_hi": NaN
+    },
+    {
+      "model": "Stats only (logistic)",
+      "n_test": 1882,
+      "log_loss": 0.6056248717046878,
+      "brier": 0.20810823468409237,
+      "auc": 0.5830739870816206,
+      "logloss_diff": 0.01779861958805743,
+      "diff_ci_lo": 0.008978790932017663,
+      "diff_ci_hi": 0.026571387526395738
+    },
+    {
+      "model": "Stats + market (logistic)",
+      "n_test": 1882,
+      "log_loss": 0.5850941627179348,
+      "brier": 0.2005537338475146,
+      "auc": 0.6454011637217744,
+      "logloss_diff": -0.0027320893986955692,
+      "diff_ci_lo": -0.007516814149387996,
+      "diff_ci_hi": 0.0020522132739533706
+    },
+    {
+      "model": "Stats + market (grad. boosting)",
+      "n_test": 1882,
+      "log_loss": 0.5978369122392131,
+      "brier": 0.20617575538284139,
+      "auc": 0.6337012224416805,
+      "logloss_diff": 0.010010660122582582,
+      "diff_ci_lo": -0.00037667530808510694,
+      "diff_ci_hi": 0.020180947550225505
+    }
+  ]
+}
