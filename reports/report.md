@@ -232,7 +232,7 @@ This is 18 heavy favorites on four cards. It shows where the real price may sit,
 - The sportsbooks' price is the midpoint of the best and worst price, not an average over all books.
 - The closing Kalshi quote is an hourly candle, not the last trade before the fight.
 - The midweek cards and the closing cards are different cards. So the difference between the two columns can come from the cards and not from the timing.
-- I did not check the quotes in the file against a second source.
+- I checked the Kalshi quotes against Kalshi's public hourly price history on 2026-12-16. All 49 fights agree to within 1 cent. I did not check the sportsbook odds against a second source.
 
 ## 11. Limitations
 

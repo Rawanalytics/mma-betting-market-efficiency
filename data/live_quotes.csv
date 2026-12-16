@@ -11,18 +11,18 @@ snapshot_date,card_date,event,favorite,underdog,kalshi_fav_bid,kalshi_fav_ask,ka
 2026-08-24,2026-08-29,UFC Fight Night Shanghai,Xiao Long,Francesco Nuzzi,0.61,0.62,0.37,0.39,-175,-196,152,145,midweek
 2026-08-24,2026-08-29,UFC Fight Night Shanghai,Yan Xiaonan,Denise Gomes,0.60,0.61,0.40,0.41,-160,-175,138,130,midweek
 2026-08-24,2026-08-29,UFC Fight Night Shanghai,Ding Meng,Cameron Nelson,0.56,0.57,0.42,0.43,-120,-132,107,100,midweek
-2026-10-28,2026-11-01,UFC Vegas 123,Lucia Szabova,Tainara Lisboa,0.83,0.85,0.15,0.16,-614,-715,567,400,midweek
-2026-10-28,2026-11-01,UFC Vegas 123,Joseph Kropschot,Nick Klein,0.74,0.75,0.24,0.25,-317,-341,300,240,midweek
-2026-10-28,2026-11-01,UFC Vegas 123,Zach Reese,Mickey Gall,0.74,0.75,0.25,0.26,-295,-360,285,220,midweek
-2026-10-28,2026-11-01,UFC Vegas 123,Jean-Paul Lebosnoyani,Farman Hasanov,0.72,0.73,0.27,0.28,-270,-315,257,210,midweek
-2026-10-28,2026-11-01,UFC Vegas 123,Piera Rodriguez,Talita Alencar,0.71,0.72,0.28,0.29,-270,-305,257,215,midweek
-2026-10-28,2026-11-01,UFC Vegas 123,Jacobe Smith,Randy Brown,0.70,0.72,0.28,0.29,-257,-278,245,200,midweek
-2026-10-28,2026-11-01,UFC Vegas 123,Luana Santos,Yana Santos,0.72,0.73,0.27,0.29,-257,-286,245,207,midweek
-2026-10-28,2026-11-01,UFC Vegas 123,Francis Marshall,Dakota Hope,0.66,0.67,0.31,0.34,-203,-260,200,181,midweek
-2026-10-28,2026-11-01,UFC Vegas 123,Jeongyeong Lee,Julian Erosa,0.60,0.61,0.38,0.39,-165,-188,163,138,midweek
-2026-10-28,2026-11-01,UFC Vegas 123,Rodrigo Sezinando,Theodor Berggren,0.60,0.61,0.39,0.40,-150,-180,150,138,midweek
-2026-10-28,2026-11-01,UFC Vegas 123,Renato Moicano,Tom Nolan,0.53,0.54,0.46,0.47,-108,-141,114,-104,midweek
-2026-10-28,2026-11-01,UFC Vegas 123,Cody Durden,Ode Osbourne,0.50,0.52,0.49,0.50,-108,-121,104,-113,midweek
+2026-10-28,2026-10-31,UFC Vegas 123,Lucia Szabova,Tainara Lisboa,0.83,0.85,0.15,0.16,-614,-715,567,400,midweek
+2026-10-28,2026-10-31,UFC Vegas 123,Joseph Kropschot,Nick Klein,0.74,0.75,0.24,0.25,-317,-341,300,240,midweek
+2026-10-28,2026-10-31,UFC Vegas 123,Zach Reese,Mickey Gall,0.74,0.75,0.25,0.26,-295,-360,285,220,midweek
+2026-10-28,2026-10-31,UFC Vegas 123,Jean-Paul Lebosnoyani,Farman Hasanov,0.72,0.73,0.27,0.28,-270,-315,257,210,midweek
+2026-10-28,2026-10-31,UFC Vegas 123,Piera Rodriguez,Talita Alencar,0.71,0.72,0.28,0.29,-270,-305,257,215,midweek
+2026-10-28,2026-10-31,UFC Vegas 123,Jacobe Smith,Randy Brown,0.70,0.72,0.28,0.29,-257,-278,245,200,midweek
+2026-10-28,2026-10-31,UFC Vegas 123,Luana Santos,Yana Santos,0.72,0.73,0.27,0.29,-257,-286,245,207,midweek
+2026-10-28,2026-10-31,UFC Vegas 123,Francis Marshall,Dakota Hope,0.66,0.67,0.31,0.34,-203,-260,200,181,midweek
+2026-10-28,2026-10-31,UFC Vegas 123,Jeongyeong Lee,Julian Erosa,0.60,0.61,0.38,0.39,-165,-188,163,138,midweek
+2026-10-28,2026-10-31,UFC Vegas 123,Rodrigo Sezinando,Theodor Berggren,0.60,0.61,0.39,0.40,-150,-180,150,138,midweek
+2026-10-28,2026-10-31,UFC Vegas 123,Renato Moicano,Tom Nolan,0.53,0.54,0.46,0.47,-108,-141,114,-104,midweek
+2026-10-28,2026-10-31,UFC Vegas 123,Cody Durden,Ode Osbourne,0.50,0.52,0.49,0.50,-108,-121,104,-113,midweek
 2026-09-19,2026-09-19,UFC 331,Joshua Van,Alexandre Pantoja,0.58,0.59,0.41,0.42,-145,-164,138,122,close
 2026-09-19,2026-09-19,UFC 331,Arman Tsarukyan,Mauricio Ruffy,0.72,0.73,0.27,0.28,-275,-333,250,225,close
 2026-09-19,2026-09-19,UFC 331,Doo Ho Choi,Patricio Pitbull,0.69,0.70,0.30,0.31,-255,-300,240,205,close
