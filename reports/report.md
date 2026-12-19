@@ -28,7 +28,7 @@ The fights come from the Ultimate UFC Dataset. It has UFC fights with the closin
 
 I keep a fight if both fighters have odds and the two implied probabilities sum to more than 1 and less than 1.25. The second condition removes rows where the odds look like an entry error. This leaves 6,904 fights from 2010-03-21 to 2026-03-28. Of these, 8 ended in a draw or a no-contest. They stay out of every test, so the tests use 6,896 fights.
 
-Each fight gives two possible bets, one on each fighter. So the tests use 13,792 bets. The two bets on one fight are not independent: if one wins, the other loses. I account for this everywhere. Standard errors are clustered by fight, and every bootstrap resamples whole fights (4,000 resamples).
+Each fight gives two possible bets, one on each fighter. So the tests use 13,792 bets. The two bets on one fight are not independent: if one wins, the other loses. I account for this everywhere. Standard errors are clustered by fight, and every bootstrap resamples whole fights (4,000 resamples). The confidence interval of a return comes from that bootstrap. The p-value of a return comes from a simulation of the fights (Sections 5 and 8).
 
 The second dataset is small. `data/live_quotes.csv` has quotes for 49 fights on four UFC cards in 2026: Kalshi's bid and ask for each fighter and the best and worst sportsbook odds for each fighter. Section 10 uses it.
 
@@ -82,21 +82,23 @@ A second table with groups of equal size (`results/calibration_buckets_equal_cou
 
 Calibration is in probabilities. A bettor cares about returns. The table gives the return of a flat bet of one unit on every fighter in a band of odds. The benchmark is the return that the margin alone would give in that band. The p-value tests the return against that benchmark.
 
+The p-value comes from a simulation. I assume that the probabilities with the margin removed (proportional method) are the true ones. Then every band is expected to return its benchmark. I draw the winner of every fight 100,000 times and compute the return of the band in each draw. The p-value is two-sided. I take the share of draws with a return at or above the real one and the share with a return at or below it, and I double the smaller of the two. A longshot bet loses most of the time and wins a large amount, so its return is far from a normal distribution. The simulation does not assume one.
+
 | Odds | Bets | Won | Return per bet | 95% interval | Margin only | p-value |
 |---|---|---|---|---|---|---|
-| -800 or shorter | 175 | 90.9% | -0.3% | -5.2% to +4.2% | -3.7% | 0.137 |
-| -799 to -500 | 408 | 88.0% | +2.8% | -0.8% to +6.5% | -3.5% | 0.0015 |
-| -499 to -300 | 1,221 | 79.5% | +1.2% | -1.6% to +4.2% | -3.3% | 0.0015 |
-| -299 to -200 | 1,806 | 68.6% | -2.5% | -5.5% to +0.6% | -3.5% | 0.533 |
-| -199 to -140 | 2,050 | 58.5% | -5.6% | -8.9% to -2.3% | -3.2% | 0.176 |
-| -139 to +99 | 1,576 | 51.1% | -5.9% | -9.3% to -2.6% | -3.9% | 0.243 |
-| +100 to +139 | 1,746 | 45.8% | -0.4% | -5.5% to +4.6% | -3.6% | 0.223 |
-| +140 to +199 | 2,054 | 37.0% | -2.5% | -8.1% to +3.2% | -3.2% | 0.764 |
-| +200 to +299 | 1,537 | 28.1% | -5.4% | -13.0% to +2.4% | -3.3% | 0.605 |
+| -800 or shorter | 175 | 90.9% | -0.3% | -5.2% to +4.2% | -3.7% | 0.23 |
+| -799 to -500 | 408 | 88.0% | +2.8% | -0.8% to +6.5% | -3.5% | 0.003 |
+| -499 to -300 | 1,221 | 79.5% | +1.2% | -1.6% to +4.2% | -3.3% | 0.003 |
+| -299 to -200 | 1,806 | 68.6% | -2.5% | -5.5% to +0.6% | -3.5% | 0.54 |
+| -199 to -140 | 2,050 | 58.5% | -5.6% | -8.9% to -2.3% | -3.2% | 0.17 |
+| -139 to +99 | 1,576 | 51.1% | -5.9% | -9.3% to -2.6% | -3.9% | 0.24 |
+| +100 to +139 | 1,746 | 45.8% | -0.4% | -5.5% to +4.6% | -3.6% | 0.22 |
+| +140 to +199 | 2,054 | 37.0% | -2.5% | -8.1% to +3.2% | -3.2% | 0.78 |
+| +200 to +299 | 1,537 | 28.1% | -5.4% | -13.0% to +2.4% | -3.3% | 0.59 |
 | +300 to +499 | 937 | 15.6% | -26.8% | -37.4% to -15.3% | -3.2% | below 0.001 |
-| +500 or longer | 282 | 8.9% | -37.0% | -59.7% to -12.4% | -3.5% | 0.001 |
+| +500 or longer | 282 | 8.9% | -37.0% | -59.7% to -12.4% | -3.5% | 0.017 |
 
-The middle bands lose about what the margin costs. The two longshot bands lose 27% and 37% per bet, far more than the margin. Two of the three favorite bands at -300 or shorter return more than the margin implies, and their returns are a little above zero. The p-values are not adjusted for the eleven bands. The two longshot results and the two favorite results would all pass a Bonferroni adjustment for eleven tests, because the largest of the four p-values is 0.0015.
+The middle bands lose about what the margin costs. The two longshot bands lose 27% and 37% per bet, far more than the margin. Two of the three favorite bands at -300 or shorter return more than the margin implies, and their returns are a little above zero. The p-values are not adjusted for the eleven bands. A Bonferroni adjustment for eleven tests puts the limit at 0.05 / 11 = 0.0045. The +300 to +499 band and the two favorite bands pass it. The +500 or longer band does not: it has 282 bets and a p-value of 0.017.
 
 A regression of the return on the implied probability, over all 13,792 bets, has a slope of 0.258 (standard error 0.068, p = 0.0002). So a price that is 10 points more likely returns about 2.6 points more per bet.
 
@@ -164,24 +166,26 @@ Sections 4 and 5 suggest one rule: bet heavy favorites. To test it without choos
 | | Bets | Return per bet | 95% interval | One-sided p-value | Margin only |
 |---|---|---|---|---|---|
 | 2010 to 2017 (rule chosen here) | 829 | +1.0% | -2.3% to +4.2% | | |
-| 2018 to 2026 (test) | 975 | +1.9% | -1.2% to +4.7% | 0.106 | -4.0% |
+| 2018 to 2026 (test) | 975 | +1.9% | -1.2% to +4.7% | 0.11 | -4.0% |
 
-The rule won 18.1 units on 975 bets of one unit. With correct odds these bets would have lost 4.0% each. So the rule did much better than the margin implies, in the direction the bias predicts. But the interval includes zero and the p-value is 0.106. I cannot say that the rule makes money.
+The one-sided p-value asks how often bets with no edge would do this well. I simulate the 975 bets 100,000 times. In the simulation each bet wins with its break-even probability, so its expected return is zero. The p-value is the share of simulations with a return at least as high as the real one.
+
+The rule won 18.1 units on 975 bets of one unit. With correct odds these bets would have lost 4.0% each. So the rule did much better than the margin implies, in the direction the bias predicts. But the interval includes zero and the p-value is 0.11. I cannot say that the rule makes money.
 
 For reference, the same eight cutoffs on the whole sample:
 
 | Rule | Bets | Return per bet | 95% interval | One-sided p-value |
 |---|---|---|---|---|
-| -150 or shorter | 5,240 | -2.1% | -3.8% to -0.4% | 0.992 |
-| -200 or shorter | 3,610 | -0.5% | -2.4% to +1.3% | 0.712 |
-| -250 or shorter | 2,499 | +0.4% | -1.7% to +2.4% | 0.367 |
-| -300 or shorter | 1,804 | +1.5% | -0.7% to +3.6% | 0.093 |
-| -400 or shorter | 1,008 | +1.5% | -1.1% to +4.0% | 0.116 |
-| -500 or shorter | 583 | +1.9% | -1.1% to +4.9% | 0.099 |
-| -600 or shorter | 375 | +1.5% | -2.0% to +4.7% | 0.198 |
-| -800 or shorter | 175 | -0.3% | -5.3% to +4.3% | 0.566 |
+| -150 or shorter | 5,240 | -2.1% | -3.8% to -0.4% | 0.99 |
+| -200 or shorter | 3,610 | -0.5% | -2.4% to +1.3% | 0.71 |
+| -250 or shorter | 2,499 | +0.4% | -1.7% to +2.4% | 0.36 |
+| -300 or shorter | 1,804 | +1.5% | -0.7% to +3.6% | 0.10 |
+| -400 or shorter | 1,008 | +1.5% | -1.1% to +4.0% | 0.13 |
+| -500 or shorter | 583 | +1.9% | -1.1% to +4.9% | 0.11 |
+| -600 or shorter | 375 | +1.5% | -2.0% to +4.7% | 0.21 |
+| -800 or shorter | 175 | -0.3% | -5.3% to +4.3% | 0.59 |
 
-No cutoff has a return that differs from zero at 5%. The mirror rules for underdogs all lose, for example -11.5% per bet at +150 or longer and -37.0% at +500 or longer (`results/threshold_sweep.csv`).
+No cutoff has a return above zero at the 5% level. The -150 rule has a return below zero, and its interval does not include zero. The mirror rules for underdogs all lose, for example -11.5% per bet at +150 or longer and -37.0% at +500 or longer (`results/threshold_sweep.csv`).
 
 ## 9. The same bets under Kalshi's fees
 
@@ -191,14 +195,14 @@ The dataset has no Kalshi prices for these fights. So I cannot test the rule on 
 
 | Assumed price | Mean price | Fee, share of stake | Return per bet | 95% interval | One-sided p-value |
 |---|---|---|---|---|---|
-| Sportsbook closing price, no fee (Section 8) | 81.6 cents | 0.0% | +1.9% | -1.2% to +4.7% | 0.098 |
-| Taker at the sportsbooks' price without the margin | 78.3 cents | 1.5% | +4.5% | +1.4% to +7.4% | 0.0005 |
-| Taker, 1 cent above it | 79.3 cents | 1.4% | +3.3% | +0.2% to +6.1% | 0.012 |
-| Taker, 2 cents above it | 80.3 cents | 1.4% | +2.1% | -1.0% to +4.9% | 0.076 |
+| Sportsbook closing price, no fee (Section 8) | 81.6 cents | 0.0% | +1.9% | -1.2% to +4.7% | 0.11 |
+| Taker at the sportsbooks' price without the margin | 78.3 cents | 1.5% | +4.5% | +1.4% to +7.4% | 0.002 |
+| Taker, 1 cent above it | 79.3 cents | 1.4% | +3.3% | +0.2% to +6.1% | 0.019 |
+| Taker, 2 cents above it | 80.3 cents | 1.4% | +2.1% | -1.0% to +4.9% | 0.091 |
 | Maker at the sportsbooks' price without the margin | 78.3 cents | 0.4% | +5.7% | +2.5% to +8.6% | below 0.001 |
-| Taker at the sportsbook's price | 81.6 cents | 1.3% | +0.6% | -2.4% to +3.3% | 0.352 |
+| Taker at the sportsbook's price | 81.6 cents | 1.3% | +0.6% | -2.4% to +3.3% | 0.35 |
 
-The first row repeats Section 8 with a different bootstrap seed, which is why its p-value is 0.098 and not 0.106.
+The first row repeats Section 8. The p-values are simulated as in Section 8. Here a bet with no edge wins with a probability equal to its cost per contract, the price plus the fee.
 
 Everything depends on the assumed price. If Kalshi traded at the sportsbooks' price without the margin, the rule would return +4.5% per bet after the fee. Each cent above that price takes away about 1.2 points. At the sportsbook's own price nothing significant is left.
 
@@ -241,7 +245,7 @@ This is 18 heavy favorites on four cards. It shows where the real price may sit,
 - **The profit of the rule is not significant.** The rule beat the margin on the test years, but its return is not statistically above zero (Section 8).
 - **One split.** I chose 2018-01-01 as the split date and did not try other dates.
 - **The Kalshi results are scenarios.** They price historical bets at assumed prices. The quotes of Section 10 cover 49 fights.
-- **Many tests.** The report has several tables of tests. The longshot results are far too strong to be an accident of that. The results for favorites are small.
+- **Many tests.** The report has several tables of tests. The result for longshots at +300 to +499 is too strong to be an accident of that. The result for +500 or longer rests on 282 bets and does not pass an adjustment for the eleven bands of Section 5. The results for favorites are small.
 - **The statistics model is simple.** Section 7 tests 17 career statistics. It does not show that no public information beats the odds.
 - **The data file changes.** The source file is updated over time. A new download can give slightly different numbers from the ones here. The numbers in this report are the ones in `results/`.
 

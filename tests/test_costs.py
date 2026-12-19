@@ -84,7 +84,7 @@ def test_kalshi_beats_book_at_same_underlying_price():
 
 def test_fee_scenario_table_structure():
     bets = make_bets()
-    tab = fee_scenario_table(bets, n_boot=300, seed=1)
+    tab = fee_scenario_table(bets, n_boot=300, seed=1, n_sim=2000)
     assert set(tab["scenario"]) == set(EXECUTION_SCENARIOS)
     assert np.all(tab["ci_lo"] <= tab["roi"]) and np.all(tab["roi"] <= tab["ci_hi"])
     assert np.all((tab["p_roi_gt0"] >= 0) & (tab["p_roi_gt0"] <= 1))

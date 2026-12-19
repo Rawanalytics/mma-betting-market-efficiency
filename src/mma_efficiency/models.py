@@ -17,6 +17,8 @@ from sklearn.metrics import brier_score_loss, log_loss, roc_auc_score
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
+from .returns import N_SIM, simulated_p_value
+
 __all__ = [
     "build_model_table",
     "run_benchmark",
@@ -177,7 +179,7 @@ def run_benchmark(
 
 def edge_backtest(
     test: pd.DataFrame, p_model_fav: np.ndarray, thresholds=(0.0, 0.02, 0.05, 0.10),
-    n_boot: int = 4000, seed: int = 5,
+    n_boot: int = 4000, seed: int = 5, n_sim: int = N_SIM,
 ) -> pd.DataFrame:
     """Bet 1 unit on the side where the model has positive expected value against the raw
     price (vig included), for several minimum-edge thresholds. EV = p_model * dec - 1."""
@@ -204,8 +206,13 @@ def edge_backtest(
             idx = rng.integers(0, n_bets, size=(n_boot, n_bets))
             boot = picked[idx].mean(axis=1)
             ci_lo, ci_hi = np.quantile(boot, [0.025, 0.975])
-            shifted = boot - boot.mean()
-            p_gt0 = float((shifted >= picked.mean()).mean())
+            # One-sided p-value against H0: every bet wins with its break-even
+            # probability 1/dec, so that the ROI is zero.
+            dec = np.where(take_fav, test["fav_dec"].to_numpy(), test["dog_dec"].to_numpy())[mask]
+            p_gt0 = simulated_p_value(
+                dec - 1.0, 1.0 / dec, np.arange(n_bets), float(picked.mean()),
+                alternative="greater", n_sim=n_sim,
+            )
         else:
             ci_lo = ci_hi = p_gt0 = np.nan
         rows.append(

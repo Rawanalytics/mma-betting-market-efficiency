@@ -9,7 +9,7 @@ from mma_efficiency.calibration import (
     wilson_ci,
 )
 from mma_efficiency.exploit import threshold_sweep, walk_forward_rule
-from mma_efficiency.returns import band_label, returns_by_band
+from mma_efficiency.returns import band_label, returns_by_band, simulated_p_value
 
 
 def make_synthetic_sides(n_fights: int = 4000, slope: float = 1.0, seed: int = 0):
@@ -110,7 +110,7 @@ def test_calibration_table_equal_count_bins():
 
 def test_returns_by_band_efficient_market_matches_vig_null():
     sides = make_synthetic_sides(n_fights=8000, slope=1.0, seed=4)
-    tab = returns_by_band(sides, n_boot=500, seed=4)
+    tab = returns_by_band(sides, n_boot=500, seed=4, n_sim=2000)
     # In a calibrated market with proportional vig every band's true expected
     # return is 1/1.05 - 1 = -4.76%; empirical means should sit inside CIs
     # that cover the null for the vast majority of bands.
@@ -120,7 +120,7 @@ def test_returns_by_band_efficient_market_matches_vig_null():
 
 def test_threshold_sweep_structure():
     sides = make_synthetic_sides(n_fights=4000, slope=1.0, seed=7)
-    sweep = threshold_sweep(sides, cutoffs=[-200, -300, -400], n_boot=400, seed=7)
+    sweep = threshold_sweep(sides, cutoffs=[-200, -300, -400], n_boot=400, seed=7, n_sim=2000)
     # heavier cutoffs select fewer bets, and CIs bracket the point estimate
     assert np.all(np.diff(sweep["n_bets"]) < 0)
     assert np.all(sweep["ci_lo"] <= sweep["roi"]) and np.all(sweep["roi"] <= sweep["ci_hi"])
@@ -129,7 +129,7 @@ def test_threshold_sweep_structure():
 def test_walk_forward_finds_no_edge_in_efficient_market():
     sides = make_synthetic_sides(n_fights=8000, slope=1.0, seed=8)
     wf = walk_forward_rule(sides, train_end="2020-01-01",
-                           cutoffs=[-200, -300, -400], n_boot=400, seed=8)
+                           cutoffs=[-200, -300, -400], n_boot=400, seed=8, n_sim=2000)
     # in a calibrated market no rule should show significant positive profit
     assert wf["test_p_roi_gt0"] > 0.05
     assert wf["test_n_bets"] > 100
@@ -139,8 +139,42 @@ def test_favorites_profitable_under_strong_bias():
     # slope 1.35 makes heavy favorites win far more than priced: the sweep
     # should surface positive returns at heavy cutoffs
     sides = make_synthetic_sides(n_fights=8000, slope=1.35, seed=9)
-    sweep = threshold_sweep(sides, cutoffs=[-300, -400, -500], n_boot=400, seed=9)
+    sweep = threshold_sweep(sides, cutoffs=[-300, -400, -500], n_boot=400, seed=9, n_sim=2000)
     assert (sweep["roi"] > 0).all()
+
+
+def test_simulated_p_value_matches_the_exact_binomial():
+    # 282 independent bets with the same price: the mean return depends only on
+    # the number of winners, so the exact answer is a binomial tail.
+    from scipy.stats import binom
+
+    n, p, k = 282, 0.1345, 25
+    win_return = np.full(n, 6.0)
+    observed = (k * 7.0) / n - 1.0
+    exact_low = binom.cdf(k, n, p)
+    exact_high = binom.sf(k - 1, n, p)
+    two_sided = simulated_p_value(win_return, np.full(n, p), np.arange(n), observed,
+                                  n_sim=200_000, seed=1)
+    greater = simulated_p_value(win_return, np.full(n, p), np.arange(n), observed,
+                                alternative="greater", n_sim=200_000, seed=1)
+    assert two_sided == pytest.approx(2 * min(exact_low, exact_high), rel=0.05)
+    assert greater == pytest.approx(exact_high, rel=0.01)
+
+
+def test_simulated_p_value_two_sides_of_a_fight_cannot_both_win():
+    # Both sides of 50 even fights at decimal odds 2: exactly one side of each
+    # fight wins in every simulation, so the mean return is always 0.
+    fight_id = np.repeat(np.arange(50), 2)
+    win_return = np.ones(100)
+    p_null = np.full(100, 0.5)
+    assert simulated_p_value(win_return, p_null, fight_id, 0.0, n_sim=2000) == 1.0
+    p = simulated_p_value(win_return, p_null, fight_id, 0.02, alternative="greater", n_sim=2000)
+    assert p == pytest.approx(1 / 2001)
+
+
+def test_simulated_p_value_rejects_an_impossible_null():
+    with pytest.raises(ValueError):
+        simulated_p_value(np.ones(2), np.array([0.6, 0.6]), np.array([0, 0]), 0.0, n_sim=10)
 
 
 def test_band_label_edges():

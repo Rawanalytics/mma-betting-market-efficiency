@@ -330,7 +330,12 @@ def plot_fee_scenarios(tab: pd.DataFrame, path: str) -> None:
     )
     for yi, (_, row) in zip(y, t.iterrows()):
         p = row["p_roi_gt0"]
-        p_txt = "p < 0.001" if p < 0.001 else f"p = {p:.2f}"
+        if p < 0.001:
+            p_txt = "p < 0.001"
+        elif p < 0.01:
+            p_txt = f"p = {p:.3f}"  # two decimals would print 0.00
+        else:
+            p_txt = f"p = {p:.2f}"
         ax.text(row["roi"] * 100, yi + 0.24,
                 f"{row['roi']*100:+.1f}%  ({p_txt})",
                 ha="center", va="bottom", fontsize=8.8, color=INK,

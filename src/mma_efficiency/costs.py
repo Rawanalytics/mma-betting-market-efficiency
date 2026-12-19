@@ -10,13 +10,14 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from .returns import _cluster_bootstrap_mean
+from .returns import N_SIM, _cluster_bootstrap_mean, simulated_p_value
 
 __all__ = [
     "KALSHI_TAKER_RATE",
     "KALSHI_MAKER_RATE",
     "kalshi_fee",
     "EXECUTION_SCENARIOS",
+    "scenario_cost",
     "scenario_returns",
     "fee_scenario_table",
     "breakeven_friction",
@@ -70,13 +71,19 @@ EXECUTION_SCENARIOS: dict[str, dict] = {
 }
 
 
-def scenario_returns(bets: pd.DataFrame, scenario: str) -> np.ndarray:
-    """Per-dollar return of staking $1 per bet under an execution scenario.
-    Buy N = 1/(pi + fee) contracts at price pi and collect N if the side wins."""
+def scenario_cost(bets: pd.DataFrame, scenario: str) -> np.ndarray:
+    """Cost of one contract under an execution scenario: the price plus the fee.
+    A contract pays 1, so this is also the break-even probability of the bet."""
     spec = EXECUTION_SCENARIOS[scenario]
     price = np.asarray(spec["price"](bets), dtype=float)
     fee = kalshi_fee(price, rate=spec["fee_rate"]) if spec["fee_rate"] else 0.0
-    cost = price + fee
+    return price + fee
+
+
+def scenario_returns(bets: pd.DataFrame, scenario: str) -> np.ndarray:
+    """Per-dollar return of staking $1 per bet under an execution scenario.
+    Buy N = 1/(pi + fee) contracts at price pi and collect N if the side wins."""
+    cost = scenario_cost(bets, scenario)
     won = bets["won"].to_numpy().astype(float)
     return won / cost - 1.0
 
@@ -86,18 +93,26 @@ def fee_scenario_table(
     scenarios=tuple(EXECUTION_SCENARIOS),
     n_boot: int = 4000,
     seed: int = 17,
+    n_sim: int = N_SIM,
 ) -> pd.DataFrame:
     """ROI (mean per-dollar return) of the given bets under each execution scenario,
-    with a fight-cluster bootstrap 95% CI and a one-sided p-value against ROI <= 0."""
+    with a fight-cluster bootstrap 95% CI and a one-sided p-value against ROI <= 0.
+    The p-value is simulated under the null that every bet wins with probability
+    equal to its cost per contract, so that the ROI is zero."""
     rows = []
     for name in scenarios:
         spec = EXECUTION_SCENARIOS[name]
         ret = scenario_returns(bets, name)
-        lo, hi, boot = _cluster_bootstrap_mean(
+        lo, hi, _ = _cluster_bootstrap_mean(
             ret, bets["fight_id"].to_numpy(), n_boot=n_boot, seed=seed
         )
         roi = float(ret.mean())
-        shifted = boot - boot.mean()  # bootstrap distribution under H0: ROI = 0
+        cost = scenario_cost(bets, name)
+        # one independent draw per bet, as in exploit._p_roi_gt0
+        p_gt0 = simulated_p_value(
+            1.0 / cost - 1.0, cost, np.arange(len(bets)), roi,
+            alternative="greater", n_sim=n_sim,
+        )
         price = np.asarray(spec["price"](bets), dtype=float)
         fee = kalshi_fee(price, rate=spec["fee_rate"]) if spec["fee_rate"] else np.zeros_like(price)
         rows.append(
@@ -111,7 +126,7 @@ def fee_scenario_table(
                 "roi": roi,
                 "ci_lo": lo,
                 "ci_hi": hi,
-                "p_roi_gt0": float((shifted >= roi).mean()),
+                "p_roi_gt0": p_gt0,
                 "total_profit_per_unit": float(ret.sum()),
             }
         )
